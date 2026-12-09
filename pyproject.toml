@@ -7,6 +7,69 @@ requires = [
 ]
 build-backend = "setuptools.build_meta"
 
+
+[project]
+name = "zope.app.appsetup"
+version = "6.1.dev0"
+description = "Zope app setup helper"
+license = "ZPL-2.1"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Implementation",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: Implementation :: PyPy",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Topic :: Internet :: WWW/HTTP",
+    "Framework :: Zope :: 3",
+]
+dynamic = ["readme"]
+requires-python = ">=3.11"
+authors = [
+    {name = "Zope Foundation and contributors",email = "zope-dev@zope.dev"},
+]
+maintainers = [
+    {name = "Plone Foundation and contributors",email = "zope-dev@zope.dev"},
+]
+dependencies = [
+    "ZODB",
+    "zdaemon",
+    "zope.app.publication >= 4.0",
+    "zope.component >= 3.8.0",
+    "zope.configuration",
+    "zope.container >= 4.0.0a2",
+    "zope.error",
+    "zope.event",
+    "zope.interface",
+    "zope.processlifetime",
+    "zope.security >= 4.0.0a2",
+    "zope.session >=4.0.0a1",
+    "zope.site >= 4.0.0a1",
+    "zope.traversing >= 4.0.0a2",
+]
+keywords = ["zope3", "app", "setup"]
+
+[project.optional-dependencies]
+test = [
+    "zope.componentvocabulary >= 2.0.0a1",
+    "zope.principalregistry >= 4.0.0a1",
+    "zope.testing >= 3.10",
+    "zope.testrunner >= 6.4",
+]
+
+[project.urls]
+Source = "https://github.com/zopefoundation/zope.app.appsetup"
+Issues = "https://github.com/zopefoundation/zope.app.appsetup/issues"
+Changelog = "https://raw.githubusercontent.com/zopefoundation/zope.app.appsetup/master/CHANGES.rst"
+
 [tool.coverage.run]
 branch = true
 source = ["zope.app.appsetup"]
@@ -29,3 +92,6 @@ exclude_lines = [
 
 [tool.coverage.html]
 directory = "parts/htmlcov"
+
+[tool.setuptools.dynamic]
+readme = {file = ["README.rst", "src/zope/app/appsetup/bootstrap.rst", "src/zope/app/appsetup/debug.rst", "src/zope/app/appsetup/product.rst", "CHANGES.rst"]}
